@@ -1,0 +1,28 @@
+{
+  "updated": "2026-11-28T10:00:00Z",
+  "team": [
+    {
+      "name": "orchestration",
+      "role": "Conductor",
+      "model": "Opus",
+      "branch": "main",
+      "status": "idle"
+    },
+    {
+      "name": "qa-test",
+      "role": "QA",
+      "model": "Sonnet",
+      "branch": "claude/qa-test-11aa",
+      "status": "idle"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Smoke tests",
+      "assignee": "qa-test",
+      "status": "done",
+      "ts": 1795860000000
+    }
+  ]
+}

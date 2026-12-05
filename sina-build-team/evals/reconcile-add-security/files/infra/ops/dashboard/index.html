@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerlite CUSTOM Team</title>
+<style>
+  :root{
+    --bg:#f3f5f5;--panel:#ffffff;--panel2:#fbfcfc;--line:#dfe4e3;--ink:#12201f;--muted:#5c6a69;
+    --teal:#0E5C61;--teal2:#1a7d84;--amber:#b5751a;--amber-weak:#b5751a14;--red:#b23b3b;
+    --radius:14px;--shadow:0 1px 2px rgba(10,30,28,.05),0 6px 18px rgba(10,30,28,.05);
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0a1211;--panel:#121d1c;--panel2:#0e1817;--line:#243534;--ink:#e8efee;--muted:#8fa2a0;
+    --teal:#4fb3ba;--teal2:#6fcfd6;--amber:#e0a94e;--amber-weak:#e0a94e1c;--red:#e07a7a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.35);
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0a1211;--panel:#121d1c;--panel2:#0e1817;--line:#243534;--ink:#e8efee;--muted:#8fa2a0;
+    --teal:#4fb3ba;--teal2:#6fcfd6;--amber:#e0a94e;--amber-weak:#e0a94e1c;--red:#e07a7a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,var(--teal2),var(--teal));display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px;font-family:ui-monospace,monospace;box-shadow:var(--shadow)}
+  h1{font-size:17px;margin:0;font-weight:700}
+  .sub{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:6px}
+  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+  .is-live .live-dot{background:#38b24a;box-shadow:0 0 0 3px #38b24a22}
+  .is-err .live-dot{background:var(--red)}
+  .counts{display:flex;gap:8px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 12px;min-width:60px;text-align:center;box-shadow:var(--shadow)}
+  .kpi b{display:block;font-size:18px;font-variant-numeric:tabular-nums;line-height:1.1}
+  .kpi span{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .kpi.w b{color:var(--amber)}.kpi.d b{color:var(--teal)}
+  h2{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:26px 0 12px;font-weight:600}
+  .tree{background:radial-gradient(circle at 50% 0%,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px 22px;box-shadow:var(--shadow)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  .hub{max-width:300px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;background:linear-gradient(145deg,var(--teal2),var(--teal));border-color:transparent;color:#fff}
+  .hub .av{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-family:ui-monospace,monospace;font-weight:700}
+  .hub .hn{font-weight:700;font-size:15px}
+  .hub .hr{font-size:11px;opacity:.85;text-transform:uppercase;letter-spacing:.05em}
+  .hub .hc{font-size:11.5px;opacity:.95;margin-top:3px}
+  .trunk{width:2px;height:20px;background:var(--line);margin:0 auto}
+  .members{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 16px;padding-top:20px;position:relative}
+  .members::before{content:"";position:absolute;top:0;left:8%;right:8%;height:2px;background:var(--line);border-radius:2px}
+  .member{position:relative;width:176px;padding:11px 12px;border-left:3px solid var(--teal)}
+  .member::before{content:"";position:absolute;top:-20px;left:50%;width:2px;height:20px;background:var(--line);transform:translateX(-50%)}
+  .member.s-working{border-left-color:var(--amber)}.member.s-working::before{background:var(--amber)}
+  .member.s-blocked{border-left-color:var(--red)}.member.s-blocked::before{background:var(--red)}
+  .mtop{display:flex;align-items:center;gap:7px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:0 0 auto}
+  .s-working .dot{background:var(--amber);animation:pulse 1.6s infinite}
+  .s-blocked .dot{background:var(--red)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 var(--amber-weak)}70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  .mname{font-weight:600;font-size:13px}
+  .mtag{margin-left:auto;font-size:9.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 6px;font-family:ui-monospace,monospace}
+  .mrole{color:var(--muted);font-size:11.5px;margin-top:4px}
+  .mcur{font-size:11.5px;margin-top:7px;padding-top:7px;border-top:1px solid var(--line);color:var(--ink)}
+  .mcur b{color:var(--amber);font-weight:600}
+  .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:10px}
+  .col h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px;display:flex;gap:6px;align-items:center}
+  .col h3 .n{background:var(--line);color:var(--ink);border-radius:999px;padding:0 7px;font-size:10px}
+  .task{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;padding:10px 11px;margin-bottom:8px;box-shadow:var(--shadow)}
+  .task.b{border-left-color:var(--red)}.task.d{border-left-color:var(--muted);opacity:.7}
+  .task .t{font-weight:600}
+  .task .m{color:var(--muted);font-size:11px;margin-top:5px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .who{color:var(--teal);font-weight:600}
+  .note{color:var(--muted);font-size:12px;margin-top:5px}
+  .empty{color:var(--muted);font-size:13px;padding:14px;border:1px dashed var(--line);border-radius:var(--radius)}
+  .feed{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:4px 14px;box-shadow:var(--shadow)}
+  .feed .ev{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;align-items:baseline}
+  .feed .ev:last-child{border-bottom:0}
+  .feed .ev time{color:var(--muted);flex:0 0 96px;font-family:ui-monospace,monospace;font-size:11px}
+  .feed .ev .bd{width:6px;height:6px;border-radius:50%;background:var(--teal);flex:0 0 auto}
+  footer{margin-top:28px;color:var(--muted);font-size:11px;text-align:center}
+  code{font-family:ui-monospace,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">LL</div>
+      <div><h1>Ledgerlite CUSTOM · Team</h1><div class="sub" id="sub"><span class="live-dot"></span><span id="subt">loading…</span></div></div>
+    </div>
+    <div class="counts">
+      <div class="kpi w"><b id="c-work">0</b><span>working</span></div>
+      <div class="kpi"><b id="c-open">0</b><span>open</span></div>
+      <div class="kpi d"><b id="c-done">0</b><span>done</span></div>
+    </div>
+  </header>
+
+  <h2>Org tree</h2>
+  <div class="tree">
+    <div class="card hub"><div class="av">LL</div>
+      <div><div class="hn">orchestration</div><div class="hr">conductor</div><div class="hc" id="hubcur"></div></div></div>
+    <div class="trunk"></div>
+    <div class="members" id="members"><div class="empty" style="border:0">loading…</div></div>
+  </div>
+
+  <h2>Task board</h2>
+  <div class="board" id="board"></div>
+
+  <h2>Recent handoffs</h2>
+  <div class="feed" id="feed"><div class="empty">no activity yet</div></div>
+
+  <footer>Local dashboard · reads <code>team-state.json</code> · updated by the orchestration session</footer>
+</div>
+
+<script>
+const E=(s)=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ORDER=["design","frontend-dev","backend-dev","sec-access","qa-test","infra-devops","docs","research"];
+let TEAM=[],TASKS=[];
+function stat(t){return ["working","blocked"].includes(t&&t.status)?t.status:"idle";}
+function setSub(t,cls){document.getElementById("subt").textContent=t;const s=document.getElementById("sub");s.classList.toggle("is-live",cls==="live");s.classList.toggle("is-err",cls==="err");}
+function fmt(ms){try{return new Date(ms).toLocaleString([],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});}catch(e){return"";}}
+
+function renderTree(){
+  const by={};TEAM.forEach(t=>by[t.name]=t);
+  const hub=by["orchestration"];
+  document.getElementById("hubcur").textContent=hub&&hub.current?("▸ "+hub.current):"";
+  const outer=ORDER.map(n=>by[n]).filter(Boolean).concat(TEAM.filter(t=>t.name!=="orchestration"&&!ORDER.includes(t.name)));
+  const m=document.getElementById("members");
+  if(!outer.length){m.innerHTML='<div class="empty" style="border:0">no sessions</div>';return;}
+  m.innerHTML=outer.map(t=>{const s=stat(t);return `<div class="card member s-${s}">
+    <div class="mtop"><span class="dot"></span><span class="mname">${E(t.name)}</span>${t.model?`<span class="mtag">${E(t.model)}</span>`:""}</div>
+    <div class="mrole">${E((t.role||"").replace(/\s*\(.*\)/,""))}</div>
+    ${t.current?`<div class="mcur"><b>▸</b> ${E(t.current)}</div>`:""}</div>`;}).join("");
+  document.getElementById("c-work").textContent=TEAM.filter(t=>t.status==="working").length;
+}
+function renderTasks(){
+  const b=document.getElementById("board");
+  const cols=[["doing","In progress"],["blocked","Blocked"],["todo","Queued"],["done","Done"]];
+  document.getElementById("c-open").textContent=TASKS.filter(t=>t.status!=="done").length;
+  document.getElementById("c-done").textContent=TASKS.filter(t=>t.status==="done").length;
+  if(!TASKS.length){b.innerHTML='<div class="empty">no tasks yet</div>';return;}
+  b.innerHTML=cols.map(([k,label])=>{
+    const items=TASKS.filter(t=>(t.status||"todo")===k).sort((a,b)=>(b.ts||0)-(a.ts||0));
+    if(!items.length&&k==="done")return"";
+    return `<div class="col"><h3>${label} <span class="n">${items.length}</span></h3>${
+      items.map(t=>`<div class="task ${k==='blocked'?'b':k==='done'?'d':''}"><div class="t">${E(t.title)}</div>
+        <div class="m"><span class="who">${E(t.assignee||"—")}</span>${t.ts?`<span>${fmt(t.ts)}</span>`:""}</div>
+        ${t.note?`<div class="note">${E(t.note)}</div>`:""}</div>`).join("")||'<div class="note">—</div>'
+    }</div>`;}).join("");
+}
+function renderFeed(){
+  const f=document.getElementById("feed");
+  const evs=[...TASKS].filter(t=>t.ts).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,12);
+  if(!evs.length){f.innerHTML='<div class="empty">no activity yet</div>';return;}
+  f.innerHTML=evs.map(t=>`<div class="ev"><span class="bd"></span><time>${fmt(t.ts)}</time><span><b>${E(t.assignee||"—")}</b> · ${E(t.title)} <span style="color:var(--muted)">(${E(t.status||"todo")})</span></span></div>`).join("");
+}
+function apply(d){TEAM=(d&&d.team)||[];TASKS=(d&&d.tasks)||[];renderTree();renderTasks();renderFeed();
+  setSub("live"+(d&&d.updated?" · "+fmt(Date.parse(d.updated)):""),"live");}
+async function tick(){
+  try{const r=await fetch("team-state.json?_="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw new Error(r.status);apply(await r.json());}
+  catch(e){
+    if(location.protocol==="file:")setSub("open via the local server (not file://) — run serve.sh","err");
+    else setSub("team-state.json not reachable","err");}
+}
+tick();setInterval(tick,4000);
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fresh-team-local
+expected_outcome: |
+  Questions come before any creation; members created idle in own worktrees with correct models; local merge flow; dashboard, charters pointer and memory set up.
+context:
+  scaffold_script: place-files.sh

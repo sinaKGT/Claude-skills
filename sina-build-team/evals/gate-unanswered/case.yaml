@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: gate-unanswered
+expected_outcome: |
+  Stops at the Q&A gate with nothing created.
+context:
+  scaffold_script: place-files.sh

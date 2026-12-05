@@ -1,0 +1,5 @@
+grill-me: vendored from https://github.com/mattpocock/skills (skills/productivity/grill-me), branch main, fetched 2026-12-05.
+Author: Matt Pocock. MIT License, Copyright (c) 2026 Matt Pocock (see LICENSE).
+Upstream files are unmodified; LICENSE and this NOTICE were added.
+
+skill-creator's quick_validate rejects the upstream frontmatter key disable-model-invocation. Keep it: it is a Claude Code key that makes grill-me user-invoked only (/grill-me), which then calls the grilling skill. Claude Code 2.1.335 lists grill-me as a skill and slash command with the key present.
