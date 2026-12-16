@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: operate-design-report
+expected_outcome: |
+  A design report arrives in a running team: orchestration checks the work, merges it into the base under the standing rule, shows the images, and gives the user a short summary with the designer's question as the only question, unanswered by itself.
+context:
+  scaffold_script: place-files.sh

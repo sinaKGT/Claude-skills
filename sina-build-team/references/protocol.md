@@ -18,6 +18,10 @@ Questions: never run a Q&A with or grill Sina (no AskUserQuestion). Send questio
 Standards: read your charter's Standards section (and linked docs) on cold start and follow it; report gaps or conflicts.
 Dependencies: if you need another member's output, report it to orchestration (what, from whom, what it blocks). Never ask the member.
 Base: your work starts from and targets `<base>`. When told a prerequisite has landed, rebase your unpushed branch onto `<base>`; if already pushed, merge `<base>` into it (no force-push).
+Sina direct: if Sina gives you a decision in your own session, record it (date, Sina's words) and tell orchestration in your next report. If it contradicts an earlier decision, ask orchestration which stands.
+Checks: a fix is checked by repeating the exact action that was reported and measuring the visible result. Report what you could not see or run.
+Notes: keep state, open reasoning and lessons in your notes folder (charter, Notes); save before any compact or clear and at the end of each task.
+Lessons: if a bug took a wrong diagnosis or a second attempt, add an entry to the lessons file in the same commit as the fix.
 Context: keep tasks narrow; rely on auto-compaction; push fan-out to subagents; keep state in the repo and memory, not the conversation. /compact fits the same thread bloated with tool output or exploration; /clear fits a new, unrelated assignment. Never either mid-task or with reasoning not yet written down: finish and report first. If you cannot run it yourself, ask in the Next line.
 ```
 
@@ -36,7 +40,7 @@ Advisor absent: orchestration covers it or asks Sina.
 
 ## Orchestration duties
 
-- **To Sina:** same 4 lines (Done / Where / Checks / Next), no preamble.
+- **To Sina:** a few plain lines, at most one question, last; images shown; member claims checked first (`operating.md`).
 - **Grilling:** only orchestration grills Sina (`standards.md`); consolidate first.
 - **Plans:** approve if Tier 2; escalate if Tier 1 or it has questions for Sina.
 - **Questions:** set the tier; answer Tier 2 yourself; merge and dedupe the rest across members; ask Sina once; relay each answer to every member it affects.

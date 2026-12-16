@@ -14,12 +14,19 @@
 | `infra-devops` | build, containers, CI, environments, ops scripts | deploying or changing topology without approval | Sonnet |
 | `docs` | docs, handoff, decision records, agent charters | product code; deciding what docs record | Sonnet |
 | `research` | sourced technical research (web + codebase) | changing code; presenting unsourced claims | Sonnet |
+| `ideas` (optional, support) | idea partner: talks with Sina directly in its own session, may grill Sina on the idea in hand, writes idea docs; settled ideas go to orchestration, which turns them into plans | plans, code, deciding scope | Opus |
+
+`ideas` is the one standing exception to "never contact Sina", limited to ideas. Sina may also open a direct topic with another member (e.g. `research` on a confidential subject); record the scope of each exception in that member's charter.
+
+Display titles (e.g. job titles) are optional; the short role name stays the id for files, branches and `AGENT.md`.
 
 Advisors recommend; builders build. An advisor's deliverable is a recommendation, design or review, never product code.
 
 A custom role gets the same four fields. Names are short, lowercase, hyphenated.
 
 ## Brief (one per member)
+
+`design` briefs: real screens, reference products and the quality bar up front (`operating.md`, Design work).
 
 Adapt remit and out-of-scope to the real project (actual directories, stack, commands). Read enough of the repo to name them; a generic brief produces a generic agent.
 
@@ -48,7 +55,7 @@ Rules:
 - <project rules: e.g. one step at a time, design-first>
 Now:
 1. Write untracked `AGENT.md` at your worktree root (git already ignores it):
-   "You are `<name>`. Orchestration session: <id of the session that started you>. Read docs/agents/<name>.md before acting; until it exists, follow your start brief."
+   "You are `<name>`. Orchestration session: <id of the session that started you>. Notes folder: <notes-root>/<name>/. Read docs/agents/<name>.md before acting; until it exists, follow your start brief."
 2. Read root CLAUDE.md. Do not build ahead.
 3. Reply in one line (setup only, instead of the 4-line report): ready, your branch, your worktree path. Then end your turn and wait for an assignment.
 ```

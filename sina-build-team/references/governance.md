@@ -4,7 +4,7 @@
 
 **Comms: hub-and-spoke, two hops.** Sina ⇄ orchestration ⇄ members. Members never message each other or Sina. Orchestration assigns, relays approvals down, surfaces results up (dashboard + short summary). A relayed approval quotes Sina's words and names what it covers. Questions for Sina go through orchestration only, consolidated. Cross-member dependencies go through orchestration.
 
-**Reports.** Member → orchestration and orchestration → Sina: Done / Where / Checks / Next.
+**Reports.** Member → orchestration: Done / Where / Checks / Next. Orchestration → Sina: a few plain lines and at most one question, last (`operating.md`). Sina may shorten member reports to the same.
 
 **Context hygiene.** Compact within a bloated thread, clear before unrelated work, never mid-task; orchestration decides clear-vs-keep at assignment and may clear idle members. Details: `protocol.md`.
 
@@ -22,7 +22,7 @@
 - Tier 3, members: execute an approved spec; escalate ambiguity or system impact.
 - Unsure between tiers: round up.
 
-**Git.** One branch per member (its worktree branch). Trunk and integration base `<base>` protected; members are cut from and target `<base>` (see `protocol.md`). Gate before merge: QA green incl. any access/leak tests at 0; security review for ACL / query-path changes; design approved for frontend; one-step-at-a-time kept where the project uses it. Merge is Tier 1; orchestration integrates. Never force-push shared branches; never merge with checks red or skipped. A role absent from the team does not remove its check: orchestration runs it or tells Sina it was not run.
+**Git.** One branch per member (its worktree branch). Trunk and integration base `<base>` protected; members are cut from and target `<base>` (see `protocol.md`). Gate before merge: QA green incl. any access/leak tests at 0; security review for ACL / query-path changes; design approved for frontend; one-step-at-a-time kept where the project uses it. Gate also compares test counts with the last run (a suite that runs nothing looks green). Merge into `<base>` is Tier 1, unless Sina gives the standing rule "merge gate-green work into `<base>` without asking" (then report it in one line; ask only on critical issues). Trunk and release branches: only through Sina's release job or explicit word. A branch holding confidential material is never merged. Orchestration integrates. Never force-push shared branches; never merge with checks red or skipped. A role absent from the team does not remove its check: orchestration runs it or tells Sina it was not run.
 - *PR flow* (remote exists and is allowed): member pushes own branch, opens a PR; orchestration collects checks; Sina approves; orchestration merges.
 - *Local flow* (no remote): member commits on own branch and reports; orchestration shows Sina the diff summary and check results; on approval runs `git merge --no-ff <branch>` in a checkout that has `<base>` checked out and clean. Nothing is pushed.
 
@@ -43,6 +43,8 @@ Use the memory directory and file format given in your system prompt. Update an 
 | `communication-and-style.md` | feedback | hub-and-spoke, 4-line report format, style, subagent allowance, context hygiene |
 | `git-workflow.md` | feedback | trunk name, integration base and why, PR or local flow, gate |
 | `agent-charters.md` | project | charter paths, standards locations and open items, AGENT.md, CLAUDE.md pointer and its approval/merge status |
+| `agent-notes.md` | project | notes-folder root, rules (own folder only, save before compact/clear) |
+| `reports-to-sina.md` | feedback | one-question reports, show images, pass design questions on, never re-ask |
 | `team-dashboard.md` | reference | path, port/URL, `team-state.json` schema, "update with tiny edits on assign/finish", local only |
 
 Feedback and project files carry **Why:** and **How to apply:** lines.

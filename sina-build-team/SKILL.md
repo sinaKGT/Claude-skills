@@ -11,9 +11,9 @@ No agent, orchestration or member, acts on an assumption. Unknown or ambiguous �
 
 ## Setup
 
-This session becomes **orchestration**. Order: preflight → Q&A gate → scaffold → members → codemap → standards → charters → memory → report. Create nothing (no files, sessions, repos, settings) before the gate is answered.
+This session becomes **orchestration**. Order: preflight → Q&A gate → scaffold → members → codemap → standards → charters → memory → report → code index (first task). Create nothing (no files, sessions, repos, settings) before the gate is answered.
 
-`<base>` = the integration base (trunk, or the live work branch when trunk is behind). Working rules (4-line reports, plan-first, question routing, dependencies, context hygiene, base): `references/protocol.md`; read it before the gate.
+`<base>` = the integration base (trunk, or the live work branch when trunk is behind). Working rules (4-line reports, plan-first, question routing, dependencies, context hygiene, base): `references/protocol.md`; read it before the gate. Running the team after setup: `references/operating.md`; releases: `references/release.md`.
 
 Depends on the `grilling` and `grill-me` skills; see `references/standards.md`.
 
@@ -34,10 +34,10 @@ Pre-fill recommendations from the preflight and any choices already in the reque
 
 1. **Roles** (three multiSelect questions): builders `frontend-dev`, `backend-dev`, `qa-test`, `infra-devops` / advisors `design`, `software-engineer`, `sec-access` / support `docs`, `research`. Mark the ones this project needs as recommended. Orchestration is this session; with no `backend-dev` it may take that area. Details: `references/role-briefs.md`.
 2. **Models:** default Opus for orchestration, design, sec-access; Sonnet for the rest; all medium. Confirm or adjust.
-3. **Governance:** show a short summary of `references/governance.md` (comms, tiers, plan-first, context hygiene incl. orchestration clearing idle members, git gate, subagents, local dashboard yes/no). Accept or amend.
+3. **Governance:** show a short summary of `references/governance.md` (comms, tiers, plan-first, context hygiene incl. orchestration clearing idle members, git gate, subagents, local dashboard yes/no). Accept or amend. Also ask: may orchestration merge finished, gate-green work into `<base>` without asking (trunk stays Sina's)? Notes folders root outside git (default: a sibling `agent-notes/` of the repo)?
 4. **Root `CLAUDE.md` pointer:** approve adding the two-line pointer from `references/charter-template.md` (Tier 1). If declined, members rely on `AGENT.md` alone and lose identity after a context clear; say so.
 5. **Remote:** if there is no GitHub remote, offer to create a **private** one (state name; pushing publishes the code off this machine, which matters if the project is local-only). Declined → local flow. If a remote exists and is allowed → PR flow, and confirm members may push their own branches.
-6. **Constraints:** project-specific rules (e.g. everything local), beyond those found in `CLAUDE.md`.
+6. **Constraints:** project-specific rules beyond those found in `CLAUDE.md`. Always ask whether the project is private (then nothing leaves the machine: `references/operating.md`, Privacy).
 7. **Integration base:** confirm `<base>`, with the ahead/behind evidence.
 
 AskUserQuestion covers these structured choices. If a setup decision is open-ended or branches (unclear role split, workflow, constraints), resolve it with the `grilling` skill.
@@ -54,7 +54,7 @@ Unanswered or ambiguous items are asked again, not assumed. If questions cannot 
    ```
    It copies the templates, merges `.claude/launch.json`, picks a free port, ignores `AGENT.md` and `team-state.json` via `.git/info/exclude`, and never overwrites. `team-state.json` is local runtime state: never commit it or send its edits through the merge gate. If an existing project already tracks it, leave that as is, keep routine edits uncommitted, and offer untracking as a change. Without a dashboard, add `AGENT.md` to `.git/info/exclude` by hand.
 4. **Pointer**, if approved: add it to root `CLAUDE.md` (create the file if absent).
-5. **Land it.** Members see only what `<base>` has. Commit these files on a setup branch cut from `<base>` (not directly on it), show the diff, ask Sina to approve the merge into `<base>` (Tier 1), merge. If he declines, cut members from the setup branch and record that it is unmerged. Never switch or stash a dirty checkout without asking.
+5. **Land it.** Members see only what `<base>` has. Commit these files on a setup branch cut from `<base>` (not directly on it), show the diff, ask Sina to approve the merge into `<base>` (Tier 1), merge. If Sina declines, cut members from the setup branch and record that it is unmerged. Never switch or stash a dirty checkout without asking.
 6. **Own identity:** write this worktree's untracked `AGENT.md` (`You are orchestration. Read docs/agents/orchestration.md before acting.`).
 
 ## 3. Members
@@ -74,6 +74,8 @@ Members are idle until assigned. Send no work during setup except the charters.
 
 Generate per-area maps so cold-starting agents read a slice, not the tree. Agree the areas (one per builder remit), then follow `references/codemap.md`. The areas and exact command go into every charter.
 
+The code index (owners file, per-role "what is mine, and where", who-did-what from merge commits, auto-refresh on merge) is the team's first task once charters land: assign it to `software-engineer` (else do it here), `references/codemap.md`, Code index. Without it members guess what is theirs and orchestration cannot see who did what.
+
 ## 5. Standards
 
 For each role with standards, read the project's existing standards docs; if absent, run a `grilling` session with Sina and record the confirmed result. Procedure, areas and templates: `references/standards.md`.
@@ -89,10 +91,11 @@ When it reports, review the diff, then take it through the gate; the merge is Ti
 - Fill real branches into `team-state.json` (small edits).
 - Verify: `preview_start` name `team-dashboard`, then `read_page`/screenshot: header says "live", every member listed. Without a browser tool, start `serve.sh` in the background and `curl` both `index.html` and `team-state.json`, and say the render was not seen. Do not report success unverified.
 - Write the governance memory per `references/governance.md`.
+- Create each agent's notes folder with a short `README.md` (rules from `references/operating.md`, Memory on disk).
 
 ## 8. Report
 
-Four lines, no preamble: **Done** (roster with models and session links) / **Where** (`<base>`, git flow, dashboard URL) / **Checks** (what was verified, what was not) / **Next** (pending charter merge, unstarted sessions, decisions). Then wait.
+Four lines, no preamble: **Done** (roster with models and session links) / **Where** (`<base>`, git flow, dashboard URL) / **Checks** (what was verified, what was not) / **Next** (pending charter merge, unstarted sessions, code index, decisions). Then wait. After setup, reports to Sina follow `references/operating.md`: a few lines, one question.
 
 ## Operating the team afterwards
 
@@ -101,7 +104,11 @@ Four lines, no preamble: **Done** (roster with models and session links) / **Whe
 - Route member consults and, where useful, member plans to advisors (`references/protocol.md`, Advisors).
 - At each assignment decide clear-vs-keep (`references/protocol.md`, Context hygiene).
 - Send briefs that name files, done criteria and the tier boundary. One step at a time where the project says so; design first where it requires.
-- Treat member reports as claims to check before telling Sina something is done.
+- Treat member reports as claims: check diff, re-run checks, open pictures before telling Sina something is done (`references/operating.md`).
+- To Sina: a few plain lines, at most one question, last; show design images every time and pass design questions on; never re-ask a passed-over question.
+- Merge gate-green work into `<base>` without asking only under Sina's standing rule; trunk only through Sina's release job (`references/release.md`).
+- Record Sina's standing rules, parked items and queued work in notes as they come; members save state before any compact or clear.
+- Never archive a member session whose worktree holds links to shared data; after a restart, re-check state before repeating a step.
 
 ## Reconcile (existing team)
 
