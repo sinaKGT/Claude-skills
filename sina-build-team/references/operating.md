@@ -11,6 +11,7 @@ Lessons from running a team day to day. Orchestration reads this after setup and
 - Park side issues found mid-task in a "parked" list (notes or the plan) and return to the main task. Before a new idea, record the open work first.
 - Tell Sina where a change can be seen (which build, branch or launch option). Unmerged work is not visible where Sina usually looks.
 - Images: when a design result arrives, show its pictures (SendUserFile) every time, then its question.
+- Factual questions from members (e.g. "is commit X in the release?") are checked by orchestration with git, files or tools and answered; never passed to Sina.
 - Design questions go to Sina. Orchestration does not answer them itself, even small ones.
 - Sina picks by feel: offer options with their side effects named, not one neutral recommendation.
 
@@ -27,6 +28,14 @@ Check before telling Sina something is done:
 
 - A member plan goes to the matching advisor before Sina. Sina then gets the plan, the review and the questions in one message, with a recommendation for each ("yes" = accept the recommendations).
 - Sequential briefs: when Sina queues work ("after X finishes, do Y"), write the queue in notes with its trigger and start it unprompted when X lands.
+
+## Diagnosing faults
+
+- Reproduce first, then fix. A fix for an unreproduced fault is a guess.
+- Read the system's own records before theorising: e.g. a container runtime's event log shows who sent stop or kill and when, which separates "it crashed" from "something stopped it".
+- Start-up order: a service whose warm-up needs another service starts only after that one answers (a health check, not a fixed delay).
+- A first retest can mislead: the fault may reappear only because a service is still loading. Read the logs before calling a fix failed.
+- A second, older weakness found on the way (e.g. a single-request service blocked by one slow call) is named separately, with its own plan, not mixed into the fix.
 
 ## Design work
 
@@ -49,13 +58,19 @@ Sina may talk to a member in its own session (e.g. `ideas`, or a design detail).
 ## The app and the machine
 
 - Messages to a busy member wait until its turn ends. For an urgent stop, ask Sina to stop that session.
-- Slash commands (`/compact`, `/clear`) cannot be sent by message; they arrive as text. Sina types them, or orchestration uses `clear_session` on idle members with Sina's OK.
 - Usage limits can hit every member at once. Have members save state before a long batch.
 - A restart or "something went wrong" can cut a tool call mid-way. Re-check state (git, files, processes) before repeating anything.
 - Never archive a member session from the sidebar when its worktree contains junctions or symlinks to shared data: archiving deletes the worktree and may follow the links. Unlink first, then archive. Keep auto-archive off.
 - A minimised app window can make the built-in browser lose its GPU; use a visible browser for rendering checks.
 - Shared machine: one test instance and one browser at a time per member; stop them (check ports) when a batch is done. Never use ports Sina uses.
 - Terminal prompts Sina must answer: wait until the prompt is showing, open the pane on that tab, give the tab name, the line and what to type. Offer a neutral button ("Typed it"), never an outcome. Verify the result in git or on the remote; a button click proves nothing.
+
+## Resetting members
+
+1. Every member saves its notes: state, open items, decisions, and the base it must merge next.
+2. Orchestration checks that each notes file was actually updated (date, content) before any reset.
+3. `/compact` and `/clear` cannot be sent by message; they arrive as text. Sina types them, or orchestration clears idle members with the app's clear tool on Sina's OK. In auto mode the tool may need the exact session label the app reports; use it as listed.
+4. After clearing, send each member a restart brief: read `AGENT.md` → charter → notes, merge the new `<base>`, report ready in 3 lines, start nothing until assigned.
 
 ## Memory on disk
 

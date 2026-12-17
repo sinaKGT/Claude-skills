@@ -17,8 +17,14 @@ Read before advising Sina on a release, and when `<base>` is a long-lived branch
 - If CI fails on the pushed branch, stop the release at its gate (stable untouched), fix on a short branch through the same job, re-run.
 - An older release script on the stable branch may behave differently from the newer one on the work branch. Check which one runs.
 
+## Hotfix (a fault found after a release)
+
+- Through Sina's hotfix job only: a hotfix folder cut from stable → the fix with a test that fails without it → the full release gate → Sina's typed yes → a patch version tag → merged back into the development line.
+- Before finishing, ask Sina to try the hotfix version for real, the way they hit the fault.
+- Anything running from the hotfix folder (an app, a server, a terminal inside it) blocks the folder's removal: close it first.
+
 ## After
 
 - Verify on the remote (`git ls-remote`, tags, CI result) before saying "released".
-- The release job may delete the work folder or branch that was `<base>`. Set the new `<base>`, re-point launch entries and shortcuts that used it, and tell members, charters and memory at their next assignment.
+- The release job may delete the work folder or branch that was `<base>`. Tell Sina plainly that it is gone. Set the new `<base>`, re-point members, launch entries and shortcuts that used it, and start a fresh work branch for the next phase. Charters that name the old branch: a docs fix at `docs`' next assignment.
 - List any member branch deliberately left out (e.g. confidential) so it is not mistaken for lost work.

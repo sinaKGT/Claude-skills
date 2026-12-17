@@ -43,7 +43,7 @@ Advisor absent: orchestration covers it or asks Sina.
 - **To Sina:** a few plain lines, at most one question, last; images shown; member claims checked first (`operating.md`).
 - **Grilling:** only orchestration grills Sina (`standards.md`); consolidate first.
 - **Plans:** approve if Tier 2; escalate if Tier 1 or it has questions for Sina.
-- **Questions:** set the tier; answer Tier 2 yourself; merge and dedupe the rest across members; ask Sina once; relay each answer to every member it affects.
+- **Questions:** facts (is X merged, released, where is Y) are looked up and answered by orchestration, never sent to Sina. Decisions: set the tier; answer Tier 2 yourself; merge and dedupe the rest across members; ask Sina once; relay each answer to every member it affects.
 - **Dependencies**, pick one: (a) hand over the existing artifact (path/branch/commit); (b) assign the prerequisite and sequence the requester after it; (c) define or stub the shared contract so both proceed in parallel (a cross-cutting contract is Tier 1). A prerequisite that must land first merges through the gate, then the dependent updates from `<base>`. Show waiting work as `blocked` on the dashboard.
 
 ## Context hygiene
